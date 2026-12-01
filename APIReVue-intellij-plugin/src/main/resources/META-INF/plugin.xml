@@ -1,0 +1,45 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>com.pixeldweller.apirevue</id>
+    <name>APIReVue</name>
+    <vendor url="https://github.com/Pixeldweller">pixeldweller</vendor>
+
+    <description><![CDATA[
+        API contract review between a Spring Boot backend and a Vue.js frontend.<br/>
+        <br/>
+        APIReVue scans all <code>@RestController</code> endpoints and their request/response DTOs and checks
+        whether the Vue.js frontend (next to the backend, or a configured folder) consumes them:
+        <ul>
+          <li><b>Naming</b> — <i>AuthController</i> is expected to be consumed by <i>AuthService</i>.</li>
+          <li><b>Calls</b> — every endpoint should be called from that service (axios, fetch).</li>
+          <li><b>Models</b> — every DTO should have a matching TypeScript interface / JSDoc typedef
+              with the same fields and compatible types.</li>
+        </ul>
+        Jump to the controller or the frontend element, and pre-generate missing services, methods and models.<br/>
+        <br/>
+        <b>WAF training tests</b> — generates one JUnit 5 test per REST endpoint (sample path variables, query
+        parameters and JSON bodies) plus a central base class: point it at a staging URL once and every endpoint
+        is called, with the login its <code>@PreAuthorize</code> / <code>@Secured</code> / <code>@RolesAllowed</code>
+        requires, so a WAF in learning mode sees the complete API. <code>WafTrainingRunner.main()</code> runs all of
+        them at once outside of a test run.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="APIReVue"
+                    anchor="right"
+                    factoryClass="com.pixeldweller.apirevue.ui.ApiReVueToolWindowFactory"
+                    icon="/icons/toolWindowApiReVue.svg"/>
+
+        <notificationGroup id="APIReVue" displayType="BALLOON"/>
+
+        <projectConfigurable
+            parentId="tools"
+            instance="com.pixeldweller.apirevue.settings.ApiReVueConfigurable"
+            id="com.pixeldweller.apirevue.settings"
+            displayName="APIReVue"
+            nonDefaultProject="true"/>
+    </extensions>
+</idea-plugin>

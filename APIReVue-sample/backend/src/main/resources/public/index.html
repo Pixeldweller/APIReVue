@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+    Fallback welcome page. Spring Boot looks for index.html in static/ before public/, so as soon as the
+    frontend is built (mvn package without -DskipFrontend) the Vue app from static/ replaces this page.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Backend</title>
+    <style>
+        :root { color-scheme: light dark; --muted: #6b7280; --border: #d1d5db; --code: #f3f4f6; }
+        @media (prefers-color-scheme: dark) { :root { --muted: #9ca3af; --border: #374151; --code: #1f2937; } }
+        body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 16px; }
+        h1 { margin-bottom: 0.25rem; }
+        p.lead { color: var(--muted); margin-top: 0; }
+        code { background: var(--code); padding: 0.1em 0.35em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; }
+        th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border); }
+        th { font-weight: 600; }
+        td:first-child { width: 5rem; font-family: ui-monospace, monospace; font-weight: 600; }
+        td:nth-child(2) { font-family: ui-monospace, monospace; }
+    </style>
+</head>
+<body>
+<h1>Shop Backend</h1>
+<p class="lead">The backend is running, but the Vue.js frontend was not built into this jar.</p>
+
+<p>Build it with <code>mvn package</code> (without <code>-DskipFrontend</code>), or run
+    <code>npm run dev</code> in <code>frontend/</code> and open the Vite dev server — it proxies
+    <code>/api</code> to this backend.</p>
+
+<h2>Endpoints</h2>
+<table>
+    <thead><tr><th>Method</th><th>Path</th><th>Controller</th></tr></thead>
+    <tbody>
+    <tr><td>POST</td><td>/api/auth/login</td><td>AuthController</td></tr>
+    <tr><td>POST</td><td>/api/auth/logout</td><td>AuthController</td></tr>
+    <tr><td>GET</td><td><a href="/api/auth/me">/api/auth/me</a></td><td>AuthController</td></tr>
+    <tr><td>GET</td><td><a href="/api/users">/api/users</a></td><td>UserController</td></tr>
+    <tr><td>GET</td><td><a href="/api/users/1">/api/users/{id}</a></td><td>UserController</td></tr>
+    <tr><td>PUT</td><td>/api/users/{id}</td><td>UserController</td></tr>
+    <tr><td>DELETE</td><td>/api/users/{id}</td><td>UserController</td></tr>
+    <tr><td>GET</td><td><a href="/api/orders">/api/orders</a></td><td>OrderController</td></tr>
+    <tr><td>GET</td><td><a href="/api/orders/1">/api/orders/{id}</a></td><td>OrderController</td></tr>
+    <tr><td>POST</td><td>/api/orders</td><td>OrderController</td></tr>
+    <tr><td>GET</td><td><a href="/api/products">/api/products</a></td><td>ProductController</td></tr>
+    <tr><td>GET</td><td><a href="/api/products/1">/api/products/{id}</a></td><td>ProductController</td></tr>
+    <tr><td>POST</td><td>/api/products</td><td>ProductController</td></tr>
+    </tbody>
+</table>
+</body>
+</html>
